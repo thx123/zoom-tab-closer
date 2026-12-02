@@ -1,0 +1,11 @@
+{
+  "name": "zoom-tab-closer",
+  "private": true,
+  "description": "Dev-only: tests for the Zoom Tab Closer extension",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

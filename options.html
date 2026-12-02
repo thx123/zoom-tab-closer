@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Zoom Tab Closer Options</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      color: #1f2328;
+      padding: 40px 20px;
+      min-width: 320px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .intro { color: #656d76; line-height: 1.5; margin-bottom: 28px; }
+    .field { margin-bottom: 24px; }
+    label { display: block; font-weight: 500; margin-bottom: 6px; }
+    .hint { color: #656d76; font-size: 12px; line-height: 1.5; margin-top: 6px; }
+    input[type="number"] {
+      width: 90px;
+      padding: 6px 8px;
+      font: inherit;
+      border: 1px solid #d1d9e0;
+      border-radius: 6px;
+    }
+    .radio { display: flex; gap: 8px; align-items: baseline; font-weight: 400; margin-bottom: 6px; }
+    .actions { display: flex; align-items: center; gap: 12px; }
+    button {
+      font: inherit;
+      padding: 6px 16px;
+      border-radius: 6px;
+      border: 1px solid #d1d9e0;
+      background: #f6f8fa;
+      cursor: pointer;
+    }
+    button.primary { background: #1a7f37; border-color: #1a7f37; color: #fff; }
+    .status { color: #1a7f37; opacity: 0; transition: opacity 0.2s; }
+    .status.saved { opacity: 1; }
+    .error { color: #d1242f; font-size: 12px; margin-top: 6px; min-height: 1em; }
+  </style>
+</head>
+<body>
+  <h1>Zoom Tab Closer</h1>
+  <p class="intro">
+    When a Zoom link opens the Zoom app, the browser tab it came from is closed
+    after a short countdown. Typing or clicking on the page, or pressing
+    <strong>Cancel</strong>, keeps the tab open.
+  </p>
+
+  <div class="field">
+    <label for="delay-input">Close after (seconds)</label>
+    <input id="delay-input" type="number" min="0" max="60" step="1" />
+    <p class="hint">0 closes the tab as soon as the Zoom app opens, with no countdown.</p>
+    <p class="error" id="delay-error"></p>
+  </div>
+
+  <div class="field">
+    <label>Which tabs to close</label>
+    <label class="radio"><input type="radio" name="scope" value="all" /> Any Zoom meeting tab that opened the app</label>
+    <label class="radio"><input type="radio" name="scope" value="calendar" /> Only tabs opened from Google Calendar</label>
+    <p class="hint">
+      "Only Google Calendar" relies on the page's referrer being calendar.google.com.
+      Links opened another way, such as from Slack or email, are left alone.
+    </p>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="save-btn" type="button">Save</button>
+    <button id="reset-btn" type="button">Reset to defaults</button>
+    <span class="status" id="status">Saved</span>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
