@@ -15,3 +15,7 @@ chrome.runtime.onMessage.addListener((message, sender) => {
   if (!ZOOM_HOST.test(host)) return;
   chrome.tabs.remove(sender.tab.id);
 });
+
+// v1.0.0 had a "only tabs opened from Google Calendar" option. Calendar
+// sends no referrer, so it never worked; every launch tab is closed now.
+chrome.runtime.onInstalled.addListener(() => chrome.storage.sync.remove("onlyFromCalendar"));

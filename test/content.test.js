@@ -114,7 +114,7 @@ test("relaunching after Cancel arms it again", async () => {
   await page.blur();
   page.toast().querySelector("button").click();
   await page.focus();
-  page.launch(); // the user clicks "Launch Meeting"
+  page.launch(); // the user clicks "Join from Zoom Workplace app"
   await page.blur();
   await page.tick(5000);
   assert.equal(page.closed(), true);
@@ -139,31 +139,14 @@ test("a delay of 0 closes as soon as the app takes focus", async () => {
   assert.equal(page.closed(), true);
 });
 
-test("Calendar-only mode closes tabs opened from Google Calendar", async () => {
-  const page = await loadPage({ settings: { onlyFromCalendar: true } });
-  page.launch();
-  await page.blur();
-  await page.tick(5000);
-  assert.equal(page.closed(), true);
-});
-
-test("Calendar-only mode leaves other tabs alone", async () => {
-  for (const referrer of ["https://app.slack.com/", ""]) {
-    const page = await loadPage({ referrer, settings: { onlyFromCalendar: true } });
+test("closes tabs opened from anywhere, with or without a referrer", async () => {
+  for (const referrer of ["https://calendar.google.com/", "https://app.slack.com/", ""]) {
+    const page = await loadPage({ referrer });
     page.launch();
     await page.blur();
-    assert.equal(page.toast(), null, `referrer ${referrer || "(none)"}`);
-    await page.tick(30000);
-    assert.equal(page.closed(), false, `referrer ${referrer || "(none)"}`);
+    await page.tick(5000);
+    assert.equal(page.closed(), true, `referrer ${referrer || "(none)"}`);
   }
-});
-
-test("by default, tabs opened from anywhere are closed", async () => {
-  const page = await loadPage({ referrer: "" });
-  page.launch();
-  await page.blur();
-  await page.tick(5000);
-  assert.equal(page.closed(), true);
 });
 
 test("#success counts as a launch only if focus already left", async () => {

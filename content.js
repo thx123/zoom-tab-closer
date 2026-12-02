@@ -2,13 +2,12 @@
   "use strict";
 
   // Keep in sync with options.js.
-  const DEFAULTS = { delaySeconds: 5, onlyFromCalendar: false };
+  const DEFAULTS = { delaySeconds: 5 };
   // Zoom launches its desktop app with zoommtg:// (zoomus:// on Mac).
   const LAUNCH_URL = /^(zoommtg|zoomus):/i;
   // How long after a launch to wait for the app (or Chrome's "Open
   // zoom.us?" prompt) to take focus from the page. Zoom's own page waits 2s.
   const HANDOFF_MS = 3000;
-  const CALENDAR_HOST = "calendar.google.com";
 
   const settings = { ...DEFAULTS };
   const settingsLoaded = new Promise((resolve) =>
@@ -24,20 +23,12 @@
 
   // idle -> waiting (launch seen) -> counting (focus left) -> closing.
   // Any user input, Cancel, or the app never taking focus returns to idle;
-  // a later launch (e.g. clicking "Launch Meeting") arms it again.
+  // a later launch (e.g. clicking "Join from Zoom Workplace app") arms it again.
   let state = "idle";
   let handoffTimer = null;
   let tickTimer = null;
   let remaining = 0;
   let toast = null;
-
-  function fromCalendar() {
-    try {
-      return new URL(document.referrer).hostname === CALENDAR_HOST;
-    } catch {
-      return false;
-    }
-  }
 
   function clearTimers() {
     clearTimeout(handoffTimer);
@@ -81,7 +72,6 @@
     state = "counting";
     await settingsLoaded;
     if (state !== "counting") return;
-    if (settings.onlyFromCalendar && !fromCalendar()) return reset();
     remaining = Math.max(0, Math.round(Number(settings.delaySeconds) || 0));
     if (remaining === 0) return closeTab();
     showToast();

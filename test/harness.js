@@ -10,12 +10,12 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
 
 async function loadPage({
   url = "https://otter-ai.zoom.us/j/123456789?pwd=abc",
-  referrer = "https://calendar.google.com/",
+  referrer = "",
   settings = {},
 } = {}) {
   const dom = new JSDOM(
     `<!doctype html><html><body>
-      <button id="launch">Launch Meeting</button>
+      <button id="launch">Join from Zoom Workplace app</button>
       <a id="browser-join" href="/wc/join/123456789">Join from your browser</a>
     </body></html>`,
     { url, ...(referrer && { referrer }), runScripts: "outside-only" }
@@ -51,7 +51,7 @@ async function loadPage({
     await flush();
   }
 
-  // Focus: the page starts focused, as a tab opened from Calendar is.
+  // Focus: the page starts focused, as a newly opened link tab is.
   let focused = true;
   w.document.hasFocus = () => focused;
 

@@ -8,7 +8,10 @@ function loadBackground() {
   const removed = [];
   let listener;
   const chrome = {
-    runtime: { onMessage: { addListener: (fn) => (listener = fn) } },
+    runtime: {
+      onMessage: { addListener: (fn) => (listener = fn) },
+      onInstalled: { addListener() {} },
+    },
     tabs: { remove: (id) => removed.push(id) },
   };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "background.js"), "utf8"), { chrome, URL });

@@ -1,7 +1,7 @@
 "use strict";
 
 // Keep in sync with content.js.
-const DEFAULTS = { delaySeconds: 5, onlyFromCalendar: false };
+const DEFAULTS = { delaySeconds: 5 };
 const MAX_DELAY = 60;
 
 const delayInput = document.getElementById("delay-input");
@@ -10,8 +10,6 @@ const statusEl = document.getElementById("status");
 
 function show(settings) {
   delayInput.value = settings.delaySeconds;
-  const scope = settings.onlyFromCalendar ? "calendar" : "all";
-  document.querySelector(`input[name="scope"][value="${scope}"]`).checked = true;
 }
 
 function showSaved() {
@@ -39,8 +37,7 @@ function save(settings) {
 document.getElementById("save-btn").addEventListener("click", () => {
   const delaySeconds = readDelay();
   if (delaySeconds === null) return;
-  const onlyFromCalendar = document.querySelector('input[name="scope"]:checked').value === "calendar";
-  save({ delaySeconds, onlyFromCalendar });
+  save({ delaySeconds });
 });
 
 document.getElementById("reset-btn").addEventListener("click", () => {
